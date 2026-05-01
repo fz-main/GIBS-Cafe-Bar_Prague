@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>GIBS Cafe Bar | Уютный коктейль‑бар в Праге</title>
+  <!-- Google Fonts + Icons (трендовый микс) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fbfaf7;
+      color: #1f1e2a;
+      overflow-x: hidden;
+    }
+
+    /* ---------- MEGA COOL INTRO АНИМАЦИЯ (элегантный взрыв света) ---------- */
+    .intro-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #fff9ef, #e8dccc);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: opacity 1.2s cubic-bezier(0.2, 0.9, 0.4, 1.1), visibility 0s 1.2s;
+      pointer-events: none;
+    }
+
+    .intro-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .floating-glass {
+      font-size: 5rem;
+      opacity: 0;
+      transform: scale(0.5) rotate(-5deg);
+      animation: popGlass 0.9s cubic-bezier(0.34, 1.2, 0.64, 1) forwards;
+    }
+
+    @keyframes popGlass {
+      0% { opacity: 0; transform: scale(0.3) rotate(-10deg); text-shadow: 0 0 0px gold;}
+      70% { opacity: 1; transform: scale(1.1) rotate(2deg);}
+      100% { opacity: 1; transform: scale(1) rotate(0deg); text-shadow: 0 0 18px rgba(210, 150, 75, 0.6);}
+    }
+
+    .intro-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.1rem, 9vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ae7c4b, #664a2c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-top: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.35s forwards;
+    }
+
+    .intro-sub {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      color: #937a54;
+      margin-top: 0.8rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.7s forwards;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* основной контент сначала скрыт */
+    .main-content {
+      opacity: 0;
+      transition: opacity 0.9s ease-in-out;
+    }
+    .main-content.visible {
+      opacity: 1;
+    }
+
+    /* Glassmorphic навигация */
+    .glass-nav {
+      background: rgba(255, 248, 235, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(160, 120, 70, 0.2);
+      padding: 0.9rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #795d3c;
+      letter-spacing: -0.4px;
+    }
+    .logo i {
+      color: #c2843b;
+      margin-right: 5px;
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 0.4rem;
+      background: rgba(120, 80, 45, 0.08);
+      padding: 0.3rem 1rem;
+      border-radius: 100px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      font-weight: 500;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      color: #3c2b1b;
+      transition: 0.2s;
+    }
+    .lang-btn.active {
+      background: #d6a15a;
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .lang-btn:hover:not(.active) {
+      background: #ebd5b5;
+    }
+
+    section {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    /* HERO стиль */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      background: linear-gradient(115deg, #fff7ef 0%, #f9efdf 100%);
+      border-radius: 0 0 48px 48px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.7rem, 9vw, 5rem);
+      font-weight: 700;
+      color: #4f3a24;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 650px;
+      color: #5f4a33;
+      margin: 1.2rem auto;
+    }
+    .cta-btn {
+      background: #b97f47;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      color: white;
+      font-size: 1rem;
+      transition: all 0.25s;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(133, 85, 32, 0.2);
+    }
+    .cta-btn:hover {
+      background: #9e673b;
+      transform: scale(0.97);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* Карточки */
+    .grid-2, .grid-3, .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .card {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+      transition: all 0.25s ease;
+      border: 1px solid #f0e1cf;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #dbaa72;
+      box-shadow: 0 20px 30px rgba(90, 55, 25, 0.1);
+    }
+    .card i {
+      font-size: 2.4rem;
+      color: #c28740;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      border-left: 5px solid #c28740;
+      padding-left: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    /* карта */
+    .map-container {
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      margin: 1.5rem 0;
+      border: 1px solid #e6cfb4;
+    }
+    iframe {
+      width: 100%;
+      height: 420px;
+      border: 0;
+      display: block;
+    }
+    footer {
+      background: #f3ebe1;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+      color: #5d4a34;
+      border-top: 1px solid #e7d4bf;
+    }
+    @media (max-width: 720px) {
+      section {
+        padding: 3rem 1.2rem;
+      }
+      .glass-nav {
+        padding: 0.7rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MEGA КРУТАЯ АНИМАЦИЯ ПРИ ОТКРЫТИИ — бокал и элегантность -->
+<div class="intro-loader" id="introLoader">
+  <div class="floating-glass"><i class="fas fa-cocktail"></i></div>
+  <div class="intro-title">GIBS Cafe Bar</div>
+  <div class="intro-sub">Sip • Relax • Enjoy</div>
+</div>
+
+<div class="main-content" id="mainContent">
+  <nav class="glass-nav">
+    <div class="nav-container">
+      <div class="logo"><i class="fas fa-mug-hot"></i> GIBS | Cafe & Bar</div>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="cs">Čeština</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="de">Deutsch</button>
+        <button class="lang-btn" data-lang="ru">Русский</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ИНТРО / ГЛАВНАЯ -->
+  <section class="hero">
+    <h1 class="hero-title" data-i18n="hero_title">GIBS Cafe Bar</h1>
+    <p class="hero-desc" data-i18n="hero_desc">Уютный коктейль‑бар в сердце Праги. Авторские напитки, лаунж‑атмосфера и вдохновение каждый вечер.</p>
+    <button class="cta-btn" onclick="document.getElementById('mapSpot').scrollIntoView({behavior:'smooth'})" data-i18n="cta_btn">✨ Показать на карте →</button>
+  </section>
+
+  <!-- ПРЕИМУЩЕСТВА -->
+  <section>
+    <h2 class="section-title" data-i18n="advantages_title">Почему GIBS</h2>
+    <div class="grid-2">
+      <div class="card"><i class="fas fa-blender"></i><h3 data-i18n="adv1_title">Авторские коктейли</h3><p data-i18n="adv1_desc">Уникальные рецепты от миксологов, сезонные ингредиенты и премиальный бар.</p></div>
+      <div class="card"><i class="fas fa-music"></i><h3 data-i18n="adv2_title">Лайв‑джаз & винил</h3><p data-i18n="adv2_desc">Вечера с виниловыми сетами и джазовыми импровизациями.</p></div>
+      <div class="card"><i class="fas fa-leaf"></i><h3 data-i18n="adv3_title">Изысканный кофе</h3><p data-i18n="adv3_desc">Спешелти кофе из Европы, итальянский рожок и рафф с авторскими сиропами.</p></div>
+      <div class="card"><i class="fas fa-people-arrows"></i><h3 data-i18n="adv4_title">Уютная атмосфера</h3><p data-i18n="adv4_desc">Дружелюбный сервис, лаунж-зона, отлично для встреч с друзьями.</p></div>
+    </div>
+  </section>
+
+  <!-- УСЛУГИ -->
+  <section>
+    <h2 class="section-title" data-i18n="services_title">Наши услуги</h2>
+    <div class="grid-3">
+      <div class="card"><i class="fas fa-champagne-glasses"></i><h3 data-i18n="serv1_title">Вечеринки и ивенты</h3><p data-i18n="serv1_desc">Дни рождения, корпоративы — разработаем коктейльное меню под вас.</p></div>
+      <div class="card"><i class="fas fa-wine-bottle"></i><h3 data-i18n="serv2_title">Дегустации</h3><p data-i18n="serv2_desc">Еженедельные дегустации рома, виски и итальянских аперитивов.</p></div>
+      <div class="card"><i class="fas fa-couch"></i><h3 data-i18n="serv3_title">Аренда лаунж‑зоны</h3><p data-i18n="serv3_desc">Закрытые вечеринки, private‑бар для компаний до 30 человек.</p></div>
+    </div>
+  </section>
+
+  <!-- АССОРТИМЕНТ: коктейли, закуски, сезонное меню -->
+  <section>
+    <h2 class="section-title" data-i18n="menu_title">Ассортимент 🍸</h2>
+    <div class="menu-grid grid-2">
+      <div class="card"><i class="fas fa-martini-glass-citrus"></i><h3 data-i18n="dish1">Сиреневая магия</h3><p data-i18n="dish1_desc">Джин, ликер фиалки, игристое, лаванда.</p><span style="color:#bc7a3a;">245 Kč</span></div>
+      <div class="card"><i class="fas fa-whiskey-glass"></i><h3 data-i18n="dish2">Wisconsin Old Fashioned</h3><p data-i18n="dish2_desc">Бурбон, апельсин, ангостура, черная вишня.</p><span style="color:#bc7a3a;">275 Kč</span></div>
+      <div class="card"><i class="fas fa-wine-glass"></i><h3 data-i18n="dish3">Французский аперитив</h3><p data-i18n="dish3_desc">Кир рояль, шампанское с крем де кассис.</p><span style="color:#bc7a3a;">220 Kč</span></div>
+      <div class="card"><i class="fas fa-cheese"></i><h3 data-i18n="dish4">Чиз-боут & тапасы</h3><p data-i18n="dish4_desc">Доска из трюфельного сыра, прошутто, оливки.</p><span style="color:#bc7a3a;">320 Kč</span></div>
+    </div>
+  </section>
+
+  <!-- ГУГЛ КАРТА (точные координаты 50.0763982,14.4529868) -->
+  <section id="mapSpot">
+    <h2 class="section-title" data-i18n="map_title">Как найти GIBS</h2>
+    <div class="map-container">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2560.045896588728!2d14.450445315181284!3d50.07639817942494!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470b9482ae3a9695%3A0x8ef5859408daf813!2sGIBS%20Cafe%20Bar!5e0!3m2!1sen!2scz!4v1716660132797!5m2!1sen!2scz" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <p style="margin-top: 0.8rem; text-align:center; " data-i18n="map_hours"><i class="far fa-clock"></i> Открыто с 16:00 до 22:00 (пт до 23:00) — часы могут отличаться в праздники. Добавим атмосферу ✨</p>
+    <p style="text-align:center; font-size:0.9rem;">📍 Hloubětínská 19/3, 198 00 Praha 14, Чехия</p>
+  </section>
+
+  <footer>
+    <p>© 2025 GIBS Cafe Bar — Место, где рождаются напитки и дружба. <span data-i18n="footer_text">Приходите за уникальным опытом.</span></p>
+    <p><i class="fab fa-instagram"></i> @gibs_cafe_bar  •  <i class="fab fa-facebook"></i> gibs.prague</p>
+  </footer>
+</div>
+
+<script>
+  // ========== МУЛЬТИЯЗЫЧНОСТЬ (чешский основной, инглиш, дойч, русский) ==========
+  const translations = {
+    cs: {
+      hero_title: "GIBS Cafe Bar",
+      hero_desc: "Přátelský koktejlový bar v srdci Prahy. Autorské drinky, lounge atmosféra.",
+      cta_btn: "✨ Zobrazit na mapě →",
+      advantages_title: "Proč GIBS",
+      adv1_title: "Autorské koktejly",
+      adv1_desc: "Unikátní recepty, sezónní ingredience, prémiový bar.",
+      adv2_title: "Live jazz & vinyl",
+      adv2_desc: "Večery s vinylovými sety a jazzovými improvizacemi.",
+      adv3_title: "Excelentní káva",
+      adv3_desc: "Speciální káva z Evropy, italské páky, domácí sirupy.",
+      adv4_title: "Pohodlná atmosféra",
+      adv4_desc: "Přátelský servis, lounge zóna pro setkání s přáteli.",
+      services_title: "Služby",
+      serv1_title: "Party & eventy",
+      serv1_desc: "Narozeniny, firemní akce — připravíme koktejlové menu na míru.",
+      serv2_title: "Degustace",
+      serv2_desc: "Týdenní degustace rumu, whisky a italských aperitivů.",
+      serv3_title: "Pronájem lounge zóny",
+      serv3_desc: "Soukromé akce, private bar až pro 30 osob.",
+      menu_title: "Nabídka 🍸",
+      dish1: "Fialová magie",
+      dish1_desc: "Gin, fialkový likér, sekt, levandule.",
+      dish2: "Wisconsin Old Fashioned",
+      dish2_desc: "Bourbon, pomeranč, angostura, černá třešeň.",
+      dish3: "Francouzský aperitiv",
+      dish3_desc: "Kir royal, šampaňské s crème de cassis.",
+      dish4: "Sýrová prkénka & tapas",
+      dish4_desc: "Truflové sýry, prosciutto, olivy.",
+      map_title: "Kde nás najdete",
+      map_hours: "Otevřeno 16:00–22:00 (pá do 23:00) — svátky se mohou lišit.",
+      footer_text: "Přijďte pro jedinečný zážitek."
+    },
+    en: {
+      hero_title: "GIBS Cafe Bar",
+      hero_desc: "Cozy cocktail bar in the heart of Prague. Signature drinks, lounge vibes.",
+      cta_btn: "✨ Show on map →",
+      advantages_title: "Why GIBS",
+      adv1_title: "Signature Cocktails",
+      adv1_desc: "Unique recipes, seasonal ingredients, premium bar.",
+      adv2_title: "Live Jazz & Vinyl",
+      adv2_desc: "Evenings with vinyl sets & jazz improvisations.",
+      adv3_title: "Excellent Coffee",
+      adv3_desc: "Specialty coffee from Europe, homemade syrups.",
+      adv4_title: "Cozy atmosphere",
+      adv4_desc: "Friendly service, lounge area perfect for meetups.",
+      services_title: "Services",
+      serv1_title: "Parties & Events",
+      serv1_desc: "Birthdays, corporate — custom cocktail menu.",
+      serv2_title: "Tastings",
+      serv2_desc: "Weekly rum, whisky & Italian aperitif tastings.",
+      serv3_title: "Lounge zone rental",
+      serv3_desc: "Private parties, private bar for up to 30 guests.",
+      menu_title: "Assortment 🍸",
+      dish1: "Purple Magic",
+      dish1_desc: "Gin, violet liqueur, sparkling wine, lavender.",
+      dish2: "Wisconsin Old Fashioned",
+      dish2_desc: "Bourbon, orange, angostura, black cherry.",
+      dish3: "French Aperitif",
+      dish3_desc: "Kir Royale, champagne & crème de cassis.",
+      dish4: "Cheese board & tapas",
+      dish4_desc: "Truffle cheese, prosciutto, olives.",
+      map_title: "Find us",
+      map_hours: "Open 4pm–10pm (Fri until 11pm) — holidays might differ.",
+      footer_text: "Come for a unique experience."
+    },
+    de: {
+      hero_title: "GIBS Cafe Bar",
+      hero_desc: "Gemütliche Cocktailbar im Herzen Prags. Signature Drinks, Lounge-Atmosphäre.",
+      cta_btn: "✨ Auf Karte anzeigen →",
+      advantages_title: "Warum GIBS",
+      adv1_title: "Signature Cocktails",
+      adv1_desc: "Einzigartige Rezepte, saisonale Zutaten, Premiumbar.",
+      adv2_title: "Live-Jazz & Vinyl",
+      adv2_desc: "Abende mit Vinyl-Sets und Jazz.",
+      adv3_title: "Hervorragender Kaffee",
+      adv3_desc: "Spezialitätenkaffee aus Europa, hausgemachte Sirupe.",
+      adv4_title: "Gemütliche Atmosphäre",
+      adv4_desc: "Freundlicher Service, Loungebereich für Treffen.",
+      services_title: "Dienstleistungen",
+      serv1_title: "Partys & Events",
+      serv1_desc: "Geburtstage, Firmenfeiern – maßgeschneiderte Cocktailkarte.",
+      serv2_title: "Verkostungen",
+      serv2_desc: "Wöchentliche Rum-, Whisky- & Aperitif-Verkostungen.",
+      serv3_title: "Lounge mieten",
+      serv3_desc: "Private Feiern, Private Bar für bis zu 30 Gäste.",
+      menu_title: "Angebot 🍸",
+      dish1: "Lila Magie",
+      dish1_desc: "Gin, Veilchenlikör, Sekt, Lavendel.",
+      dish2: "Wisconsin Old Fashioned",
+      dish2_desc: "Bourbon, Orange, Angostura, Schwarzkirsche.",
+      dish3: "Französischer Aperitif",
+      dish3_desc: "Kir Royal, Champagner mit Crème de Cassis.",
+      dish4: "Käseplatte & Tapas",
+      dish4_desc: "Trüffelkäse, Prosciutto, Oliven.",
+      map_title: "Standort",
+      map_hours: "Geöffnet 16–22 Uhr (Fr bis 23 Uhr) – Feiertage abweichend.",
+      footer_text: "Kommen Sie für ein einzigartiges Erlebnis."
+    },
+    ru: {
+      hero_title: "GIBS Cafe Bar",
+      hero_desc: "Уютный коктейль‑бар в сердце Праги. Авторские напитки, лаунж‑атмосфера.",
+      cta_btn: "✨ Показать на карте →",
+      advantages_title: "Почему GIBS",
+      adv1_title: "Авторские коктейли",
+      adv1_desc: "Уникальные рецепты, сезонные ингредиенты, премиальный бар.",
+      adv2_title: "Лайв‑джаз & винил",
+      adv2_desc: "Вечера с виниловыми сетами и джазовыми импровизациями.",
+      adv3_title: "Изысканный кофе",
+      adv3_desc: "Спешелти кофе из Европы, итальянский рожок и рафф с авторскими сиропами.",
+      adv4_title: "Уютная атмосфера",
+      adv4_desc: "Дружелюбный сервис, лаунж-зона, отлично для встреч с друзьями.",
+      services_title: "Услуги",
+      serv1_title: "Вечеринки и ивенты",
+      serv1_desc: "Дни рождения, корпоративы — разработаем коктейльное меню под вас.",
+      serv2_title: "Дегустации",
+      serv2_desc: "Еженедельные дегустации рома, виски и итальянских аперитивов.",
+      serv3_title: "Аренда лаунж‑зоны",
+      serv3_desc: "Закрытые вечеринки, private‑бар до 30 человек.",
+      menu_title: "Ассортимент 🍸",
+      dish1: "Сиреневая магия",
+      dish1_desc: "Джин, ликер фиалки, игристое, лаванда.",
+      dish2: "Wisconsin Old Fashioned",
+      dish2_desc: "Бурбон, апельсин, ангостура, черная вишня.",
+      dish3: "Французский аперитив",
+      dish3_desc: "Кир рояль, шампанское с крем де кассис.",
+      dish4: "Чиз-боут & тапасы",
+      dish4_desc: "Доска из трюфельного сыра, прошутто, оливки.",
+      map_title: "Как найти GIBS",
+      map_hours: "Открыто с 16:00 до 22:00 (пт до 23:00), часы могут отличаться в праздники.",
+      footer_text: "Приходите за уникальным опытом."
+    }
+  };
+
+  let currentLang = 'cs';
+
+  function setLanguage(lang) {
+    if (!translations[lang]) return;
+    currentLang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang][key]) {
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = translations[lang][key];
+        else el.innerText = translations[lang][key];
+      }
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      if (btn.getAttribute('data-lang') === lang) btn.classList.add('active');
+      else btn.classList.remove('active');
+    });
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
+  });
+  setLanguage('cs');
+
+  // Убираем интро с шикарной анимацией, плавно показываем контент
+  window.addEventListener('load', () => {
+    const loader = document.getElementById('introLoader');
+    const main = document.getElementById('mainContent');
+    setTimeout(() => {
+      if (loader) {
+        loader.classList.add('hidden');
+        main.classList.add('visible');
+      }
+    }, 1700);
+    // fallback
+    setTimeout(() => {
+      if (loader && !loader.classList.contains('hidden')) {
+        loader.classList.add('hidden');
+        main.classList.add('visible');
+      }
+    }, 2600);
+  });
+</script>
+</body>
+</html>
